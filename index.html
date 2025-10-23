@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kejutan Ulang Tahun</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="starsCanvas"></canvas>
+
+  <div class="card" role="main">
+    <div class="header">
+      <div class="avatar">
+        <img src="mine.jpeg" alt="Foto Sayang">
+      </div>
+      <div class="title">
+        <h1>Selamat Ulang Tahun, Sayang!</h1>
+        <p class="lead">Kejutan ini hadir dengan warna biru dan ungu, seindah dirimu.</p>
+      </div>
+      <div style="text-align:right">
+        <div class="small">Tanggal: <strong id="date"></strong></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="message">
+        <h2 id="typed"></h2>
+        <p id="sub">Tekan tombol dibawah yaa sayanggg</p>
+        <div style="margin-top:18px">
+          <button class="btn" id="openBtn">Buka Kejutan</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span class="small">Dibuat dengan 💜 — Tema biru & ungu untuk momen spesialmu.</span>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="popup">
+      <h3>Untukmu, Sayang...</h3>
+      <p id="popupText"></p>
+      <div id="photoContainer"></div>
+      <div style="margin-top:14px">
+        <button class="btn" id="closeBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgAudio" preload="auto">
+    <source src="minee.mpeg" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

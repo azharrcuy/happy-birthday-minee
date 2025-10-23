@@ -1,0 +1,207 @@
+:root {
+  --bg: #0f172a;
+  --accent: #7b6ef6;
+  --accent2: #3ac8f5;
+  --glass: rgba(255, 255, 255, 0.06);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, #0b102e, #171a4a, #1b1457);
+  background-size: 400% 400%;
+  animation: gradientMove 25s ease infinite;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#starsCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: transparent;
+}
+
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 22px;
+  opacity: 0.9;
+  animation: fall linear forwards;
+  z-index: 3;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.card {
+  width: 100%;
+  max-width: 920px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(10,20,60,0.6);
+  overflow: hidden;
+  position: relative;
+  padding: 34px;
+  z-index: 1;
+  backdrop-filter: blur(10px);
+}
+
+.header {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 32px;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(122,110,246,0.24);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.title { flex: 1; }
+
+h1 { margin: 0; font-size: 28px; }
+
+p.lead { margin: 6px 0 0; opacity: 0.9; }
+
+.stage {
+  margin-top: 28px;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.message { max-width: 720px; text-align: center; }
+
+.message h2 { font-size: 34px; margin: 0 0 10px; }
+
+.message p { margin: 0 0 18px; font-size: 18px; color: #e6eefc; }
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(123,110,246,0.28);
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(122,110,246,0.36);
+}
+
+.small { font-size: 13px; opacity: 0.9; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 20, 60, 0.6);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all .28s;
+  z-index: 2;
+}
+
+.modal.show { opacity: 1; visibility: visible; }
+
+.popup {
+  background: linear-gradient(180deg, #1a1f52, #141b4a);
+  padding: 28px;
+  border-radius: 14px;
+  max-width: 720px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(10,20,60,0.6);
+  position: relative;
+}
+
+.popup h3 { margin: 0 0 8px; color: var(--accent2); }
+
+.popup p {
+  margin: 0 0 18px;
+  font-size: 17px;
+  color: #e6eaff;
+  min-height: 180px;
+  white-space: pre-line;
+  transition: opacity 1s ease;
+}
+
+/* ✨ Animasi foto dan teks muncul */
+@keyframes fadeSlideUp {
+  0% { opacity: 0; transform: translateY(40px) scale(0.8); }
+  60% { opacity: 1; transform: translateY(-10px) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.photo-wrap {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+.photo-wrap.show {
+  opacity: 1;
+  transform: translateY(0);
+  animation: fadeSlideUp 1s ease forwards;
+}
+
+.photo-text {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.25), rgba(79, 70, 229, 0.25));
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  color: #e8e8ff;
+  backdrop-filter: blur(6px);
+  max-width: 220px;
+  box-shadow: 0 0 10px rgba(147, 51, 234, 0.3);
+}
+
+@media (max-width:640px){
+  .header{flex-direction:column;align-items:center}
+  .avatar{width:96px;height:96px}
+}
